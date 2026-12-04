@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منزل ذكريات أميرتي 🏡💖</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, Arial, sans-serif; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #381329, #150711 75%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .house {
+      width: 100%;
+      max-width: 480px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 175, 200, 0.25);
+      border-radius: 26px;
+      padding: 24px 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+      color: #ffc2d4;
+    }
+    .pill {
+      background: rgba(255, 92, 138, 0.2);
+      border: 1px solid rgba(255, 158, 187, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    h1.room-title {
+      font-size: 1.45rem;
+      color: #ff9ebb;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    p.room-desc {
+      text-align: center;
+      color: #ffe6ee;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+    .wall {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .photo-frame {
+      background: #fffaf0;
+      color: #2b1420;
+      border-radius: 14px;
+      padding: 12px;
+      border: 5px solid #d4a373;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.4);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      text-align: center;
+      position: relative;
+    }
+    .photo-frame:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 14px 26px rgba(255, 92, 138, 0.3);
+    }
+    .photo-frame.seen::after {
+      content: "✓";
+      position: absolute;
+      top: 6px;
+      left: 8px;
+      background: #ff5c8a;
+      color: #fff;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+    .canvas {
+      height: 92px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #ffe5ec, #ffd6e0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.3rem;
+      margin-bottom: 8px;
+    }
+    .caption {
+      font-size: 0.9rem;
+      font-weight: bold;
+      color: #3d1629;
+    }
+    .viewer {
+      display: none;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 175, 200, 0.35);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
+      text-align: center;
+      animation: fadeIn 0.25s ease;
+    }
+    .viewer .big-emoji {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+    .viewer h2 {
+      font-size: 1.2rem;
+      color: #ffb3c9;
+      margin-bottom: 8px;
+    }
+    .viewer p {
+      font-size: 0.98rem;
+      line-height: 1.7;
+      color: #fff3f7;
+      margin-bottom: 14px;
+    }
+    .nav-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+    button:active { transform: scale(0.97); }
+    .btn-main {
+      background: #ff5c8a;
+      color: #fff;
+    }
+    .btn-sec {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .secret-box {
+      display: none;
+      background: linear-gradient(145deg, rgba(255, 92, 138, 0.22), rgba(255, 194, 212, 0.12));
+      border: 1px solid rgba(255, 175, 200, 0.5);
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      margin-top: 12px;
+    }
+    .secret-box h2 { color: #ffb3c9; margin-bottom: 10px; font-size: 1.3rem; }
+    .secret-box p { line-height: 1.75; color: #fff; margin-bottom: 14px; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="house">
+    <div class="top-bar">
+      <span class="pill" id="roomBadge">المدخل</span>
+      <span class="pill">صور مستكشفة: <strong id="seenCount">0</strong> / <strong id="totalCount">6</strong></span>
+    </div>
+
+    <h1 class="room-title" id="roomTitle">أهلاً بيك في بيت ذكريات أميرتي 🏡</h1>
+    <p class="room-desc" id="roomDesc">
+      دخلت البيت يا أميرتي... على الحيوط فمّة صور وحكايات، انقري على أي صورة باش تقرّب منها وتشوف شنوة وراها 💖
+    </p>
+
+    <div class="wall" id="wall"></div>
+
+    <div class="viewer" id="viewer">
+      <div class="big-emoji" id="viewEmoji">🖼️</div>
+      <h2 id="viewTitle">عنوان الصورة</h2>
+      <p id="viewNote">تفاصيل الذكرى</p>
+      <button class="btn-sec" onclick="closeViewer()">رجوع للحيوط ↩️</button>
+    </div>
+
+    <div class="nav-row" id="roomNav"></div>
+
+    <div class="secret-box" id="secretBox">
+      <h2>غرفة القلب السرية لأميرتي 🔐💖</h2>
+      <p>
+        كل صورة شفتها في البيت هذا هي جزء صغير من الحكاية، أما أجمل صورة في الدنيا الكل هي ضحكتك يا أميرتي. ربي يخليك ليا ديما ✨🌹
+      </p>
+      <button class="btn-main" onclick="resetHouse()">ادخل للبيت من جديد 🔄</button>
+    </div>
+  </div>
+
+  <script>
+    const rooms = {
+      living: {
+        badge: "غرفة الذكريات",
+        title: "بيت أميرتي الدافئ ✨",
+        desc: "تنقّل بين الصور المعلّقة يا أميرتي، كل صورة تحكي لحظة أو إحساس خاص.",
+        photos: [
+          {
+            id: "p1",
+            emoji: "🌅",
+            label: "pilote",
+            title: "pilote",
+            note: "كناا نبقو مع بعضنا محلانا قبل ما تجي اك القيمة السمينة و طردنا"
+          },
+          {
+            id: "p2",
+            emoji: "😂",
+            label: "صورة الضحك",
+            title: "اللحظات اللي نضحكوا فيها بلا سبب",
+            note: "أحلى حاجة في الحكاية هي البساطة والضحك اللي يطلع من القلب معاك يا أميرتي."
+          },
+          {
+            id: "p3",
+            emoji: "☕",
+            label: "ركن القهوة",
+            title: "قعدة هادية وحكايات ما تكملش",
+            note: "كأس قهوة وكلمة منك تكفي باش تبدّل المزاج وتخلّي الوقت يمشي بخفة."
+          },
+          {
+            id: "p4",
+            emoji: "🌙",
+            label: "صورة الليل",
+            title: "سهر الليل والكلام الصادق",
+            note: "في هدوء الليل يبان شكون قريب بصح، وأنت يا أميرتي دايماً في أقرب مكان."
+          }
+        ],
+        nextRoom: { label: "ادخل للشرفة 🌿", target: "balcony" }
+      },
+      balcony: {
+        badge: "الشرفة والغرفة الأخيرة",
+        title: "شرفة الأحلام لأميرتي 🌙💖",
+        desc: "هنا هواء نقي وصورتان أخيرتان قبل ما يفتح الباب الأخير.",
+        photos: [
+          {
+            id: "p5",
+            emoji: "⭐",
+            label: "صورة النجوم",
+            title: "أمنية صغيرة مكتوبة في السماء",
+            note: "كل أمنية حلوة للمستقبل فيها حضورك وراحتك وسعادتك يا أميرتي."
+          },
+          {
+            id: "p6",
+            emoji: "👑",
+            label: "البورتريه الخاص",
+            title: "صاحبة المكان الكل",
+            note: "البيت هذا باسمك يا أميرتي لأنك أنت الأساس والبهجة في كل زاوية فيه."
+          }
+        ],
+        nextRoom: { label: "ارجع لغرفة الذكريات 🏡", target: "living" }
+      }
+    };
+
+    let currentRoomKey = "living";
+    const seenPhotos = new Set();
+    const totalPhotos = Object.values(rooms).reduce((acc, r) => acc + r.photos.length, 0);
+
+    const roomBadge = document.getElementById("roomBadge");
+    const roomTitle = document.getElementById("roomTitle");
+    const roomDesc = document.getElementById("roomDesc");
+    const wall = document.getElementById("wall");
+    const viewer = document.getElementById("viewer");
+    const roomNav = document.getElementById("roomNav");
+    const seenCountEl = document.getElementById("seenCount");
+    const totalCountEl = document.getElementById("totalCount");
+    const secretBox = document.getElementById("secretBox");
+
+    totalCountEl.textContent = totalPhotos;
+
+    function renderRoom() {
+      const room = rooms[currentRoomKey];
+      roomBadge.textContent = room.badge;
+      roomTitle.textContent = room.title;
+      roomDesc.textContent = room.desc;
+      viewer.style.display = "none";
+      wall.innerHTML = "";
+
+      room.photos.forEach(photo => {
+        const card = document.createElement("div");
+        card.className = "photo-frame" + (seenPhotos.has(photo.id) ? " seen" : "");
+        card.innerHTML = `
+          <div class="canvas">${photo.emoji}</div>
+          <div class="caption">${photo.label}</div>
+        `;
+        card.onclick = () => openPhoto(photo, card);
+        wall.appendChild(card);
+      });
+
+      roomNav.innerHTML = "";
+      const switchBtn = document.createElement("button");
+      switchBtn.className = "btn-sec";
+      switchBtn.textContent = room.nextRoom.label;
+      switchBtn.onclick = () => {
+        currentRoomKey = room.nextRoom.target;
+        renderRoom();
+      };
+      roomNav.appendChild(switchBtn);
+
+      if (seenPhotos.size === totalPhotos) {
+        const unlockBtn = document.createElement("button");
+        unlockBtn.className = "btn-main";
+        unlockBtn.textContent = "افتح الباب السري 🔓";
+        unlockBtn.onclick = () => {
+          secretBox.style.display = "block";
+          secretBox.scrollIntoView({ behavior: "smooth" });
+        };
+        roomNav.appendChild(unlockBtn);
+      }
+    }
+
+    function openPhoto(photo, cardEl) {
+      seenPhotos.add(photo.id);
+      cardEl.classList.add("seen");
+      seenCountEl.textContent = seenPhotos.size;
+
+      document.getElementById("viewEmoji").textContent = photo.emoji;
+      document.getElementById("viewTitle").textContent = photo.title;
+      document.getElementById("viewNote").textContent = photo.note;
+      viewer.style.display = "block";
+      renderRoom();
+      viewer.style.display = "block";
+    }
+
+    function closeViewer() {
+      viewer.style.display = "none";
+    }
+
+    function resetHouse() {
+      seenPhotos.clear();
+      seenCountEl.textContent = 0;
+      currentRoomKey = "living";
+      secretBox.style.display = "none";
+      renderRoom();
+    }
+
+    renderRoom();
+  </script>
+</body>
+</html>
